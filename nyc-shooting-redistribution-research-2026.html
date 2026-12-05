@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Visualizing Uneven Public Safety — Research Package | Raven O'Joy Leigertwood</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" 
+    rel="stylesheet"
+  >
+
+  <style>
+    :root{
+      --bg:#f7f5f0;
+      --paper:#fcfbf8;
+      --card:#ffffff;
+      --ink:#1e2430;
+      --muted:#5f6775;
+      --rule:#d8d3ca;
+      --navy:#0f1b2d;
+      --gold:#b98c43;
+      --blue:#1e3a8a;
+      --shadow:0 10px 28px rgba(20, 26, 40, 0.08);
+      --max:980px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.75;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    a{
+      color:var(--blue);
+      text-decoration:none;
+      border-bottom:1px solid rgba(30,58,138,.35);
+      font-weight:600;
+    }
+
+    a:hover{
+      color:var(--navy);
+      border-bottom-color:var(--navy);
+    }
+
+    .container{
+      width:min(var(--max), 92%);
+      margin:0 auto;
+    }
+
+    header{
+      background:linear-gradient(180deg, #fbfaf7 0%, #f1ede4 100%);
+      border-bottom:1px solid var(--rule);
+      padding:54px 0 42px;
+    }
+
+    .top-link{
+      display:inline-block;
+      margin-bottom:24px;
+      color:#6b7280;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:0.04em;
+      border-bottom:none;
+    }
+
+    .top-link:hover{
+      color:var(--navy);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:14px;
+      color:#7a6f63;
+      font-size:12px;
+      letter-spacing:0.13em;
+      text-transform:uppercase;
+      font-weight:700;
+    }
+
+    h1{
+      margin:0 0 14px;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:clamp(2.8rem, 6vw, 5.35rem);
+      line-height:.95;
+      font-weight:600;
+      letter-spacing:-0.04em;
+      color:var(--navy);
+      max-width:940px;
+    }
+
+    .subtitle{
+      max-width:800px;
+      margin:0;
+      color:#334155;
+      font-size:1.05rem;
+    }
+
+    .meta{
+      margin-top:22px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      color:#5f6775;
+      font-size:13px;
+    }
+
+    .meta span{
+      padding:6px 10px;
+      border:1px solid var(--rule);
+      border-radius:999px;
+      background:#fff;
+    }
+
+    main{
+      padding:42px 0 72px;
+    }
+
+    .brief-card{
+      background:var(--paper);
+      border:1px solid var(--rule);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:34px 38px;
+      margin-bottom:28px;
+    }
+
+    .callout{
+      border-left:5px solid var(--gold);
+      background:#fffaf1;
+      border-radius:16px;
+      padding:20px 22px;
+      margin:0 0 28px;
+      color:#4d422f;
+    }
+
+    .button-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:22px 0 4px;
+    }
+
+    .button{
+      display:inline-block;
+      padding:11px 16px;
+      border-radius:999px;
+      background:var(--navy);
+      color:#fff;
+      border:1px solid var(--navy);
+      font-weight:700;
+      font-size:0.95rem;
+      transition:all .16s ease;
+    }
+
+    .button:hover{
+      color:#fff;
+      transform:translateY(-1px);
+      opacity:.94;
+      border-bottom:1px solid var(--navy);
+    }
+
+    .button.secondary{
+      background:#fff;
+      color:var(--navy);
+      border:1px solid var(--rule);
+    }
+
+    .button.secondary:hover{
+      background:#f5f1ea;
+      color:var(--navy);
+      border-bottom:1px solid var(--rule);
+    }
+
+    h2{
+      margin:34px 0 12px;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2rem;
+      line-height:1.05;
+      font-weight:600;
+      letter-spacing:-0.02em;
+      color:var(--navy);
+      border-top:1px solid var(--rule);
+      padding-top:28px;
+    }
+
+    h2:first-of-type{
+      margin-top:0;
+      border-top:none;
+      padding-top:0;
+    }
+
+    p{
+      margin:0 0 16px;
+    }
+
+    strong{
+      color:var(--navy);
+    }
+
+    .figure{
+      margin:28px 0 28px;
+      background:#fff;
+      border:1px solid var(--rule);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .figure img{
+      width:100%;
+      display:block;
+      background:#f5f5f5;
+    }
+
+    .caption{
+      padding:14px 18px 16px;
+      color:#4b5563;
+      font-size:.92rem;
+      line-height:1.55;
+      border-top:1px solid #e8e2d8;
+      background:#fcfbf8;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin:18px 0 8px;
+      background:#fff;
+      border:1px solid var(--rule);
+      border-radius:14px;
+      overflow:hidden;
+      font-size:.95rem;
+    }
+
+    th,
+    td{
+      padding:11px 12px;
+      border-bottom:1px solid #ece7de;
+      text-align:left;
+    }
+
+    th{
+      background:#f3efe7;
+      color:var(--navy);
+      font-weight:700;
+    }
+
+    td:nth-child(2),
+    td:nth-child(3),
+    th:nth-child(2),
+    th:nth-child(3){
+      text-align:right;
+    }
+
+    tr:last-child td{
+      border-bottom:none;
+    }
+
+    .table-note{
+      font-size:.9rem;
+      color:#5f6775;
+      margin-top:8px;
+    }
+
+    .references{
+      font-size:.94rem;
+      color:#2f3745;
+    }
+
+    .references p{
+      margin-bottom:12px;
+      padding-left:22px;
+      text-indent:-22px;
+    }
+
+    footer{
+      padding:20px 0 46px;
+      text-align:center;
+      color:#6d7480;
+      font-size:0.95rem;
+    }
+    .footer-email{
+      color:#2f4b66;
+      font-weight:600;
+      border-bottom:1px solid #b9c5d3;
+    }
+    .footer-email:hover,
+    .footer-email:focus{
+      color:#1d3550;
+      border-bottom-color:#1d3550;
+    }
+
+    @media (max-width:720px){
+      header{
+        padding:42px 0 34px;
+      }
+
+      .brief-card{
+        padding:24px 22px;
+      }
+
+      h2{
+        font-size:1.75rem;
+      }
+
+      table{
+        font-size:.88rem;
+      }
+
+      th,
+      td{
+        padding:9px 8px;
+      }
+    }
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}
+    .metric{padding:16px;border:1px solid var(--rule);border-radius:16px;background:#fff}
+    .metric strong{display:block;font-size:1.7rem;font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1}
+    .metric span{font-size:.86rem;color:#5f6775}
+    .resource{margin:14px 0;padding:14px 16px;border:1px solid var(--rule);background:white;border-radius:14px}
+    .resource p{margin:4px 0 0;font-size:.9rem;color:#5f6775}
+    .figure a{display:block;border:0}
+  </style>
+</head>
+
+<body>
+<header><div class="container">
+<a class="top-link" href="index.html">← Back to Portfolio</a>
+<div class="eyebrow">Spatial Criminology • December 2026 Research Edition</div>
+<h1>Visualizing Uneven Public Safety</h1>
+<p class="subtitle">Shooting Distribution and Redistribution in New York City, 2016–2026</p>
+<div class="meta"><span>Raven O’Joy Leigertwood</span><span>John Jay College — CUNY</span><span>262 original 2020 NTAs</span><span>2026 data through September 30</span></div>
+</div></header>
+<main><div class="container"><article class="brief-card">
+<div class="callout"><strong>Research overview.</strong> Citywide shooting declines do not necessarily describe how reductions are distributed across neighborhoods. This research extends the original ArcGIS crime-mapping project through September 2026, using a reconciled 2020 NTA geography, matched reporting periods and fixed-period demographic context.</div>
+<div class="button-row"><a class="button" href="https://roo100.github.io/nyc-shootings-map/" target="_blank" rel="noopener">Open interactive dashboard</a><a class="button secondary" href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/nta2020_shooting_acs2024_companion.csv" target="_blank" rel="noopener">Open combined research dataset</a></div>
+<p class="table-note">The updated dashboard and data have been merged into the main repository and passed branch browser acceptance tests. Public GitHub Pages deployment has not yet been independently verified.</p>
+<div class="metrics"><div class="metric"><strong>262</strong><span>2020 NTA statistical areas</span></div><div class="metric"><strong>−56.0%</strong><span>Full-year change, 2021–2025</span></div><div class="metric"><strong>−11.6%</strong><span>Matched Jan–Sep change, 2025–2026</span></div><div class="metric"><strong>47</strong><span>Long-term redistribution areas</span></div></div>
+<h2>Research questions</h2>
+<ol><li>Did the overall distribution of shooting incidents change across NYC neighborhoods?</li><li>Are some neighborhoods absorbing a growing share of citywide incidents even as totals fall?</li><li>Where are the persistent hotspot clusters, and how did their spatial extent change?</li></ol>
+<h2>Key findings</h2>
+<p>Recorded incidents fell from 1,562 in 2021 to 688 in 2025. In matched January–September periods, counts fell from 553 in 2025 to 489 in 2026. Despite the recent aggregate decline, 59 NTAs recorded increases. Redistribution denotes a falling neighborhood count accompanied by an increasing share of citywide incidents; it does not establish causal displacement.</p>
+<table><thead><tr><th>Classification</th><th>2021–2025 full years</th><th>Jan–Sep 2025–2026</th></tr></thead><tbody>
+<tr><td>Improved: lower count, share not higher</td><td>100</td><td>73</td></tr>
+<tr><td>Redistribution: lower count, higher share</td><td>47</td><td>1</td></tr>
+<tr><td>Worsened: higher count</td><td>25</td><td>59</td></tr>
+<tr><td>Equal positive counts</td><td>16</td><td>30</td></tr>
+<tr><td>Zero in both periods</td><td>74</td><td>99</td></tr>
+<tr><td><strong>Total statistical areas</strong></td><td>262</td><td>262</td></tr></tbody></table>
+<h2>Spatial analysis</h2>
+<p>The refreshed analysis uses Shapely point-in-polygon assignment on official 2020 NTA boundaries. Historical coordinate order was corrected only when the original order fell outside NYC and the swapped order fell inside the specified NYC bounds. All 10,271 full-year records were assigned; 485 of 489 January–September 2026 records were assigned. The four unmatched records remain in citywide denominators.</p>
+<figure class="figure"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/incident-count-comparisons.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/Roo100/nyc-shootings-map/main/research/maps/incident-count-comparisons.png" alt="Four-panel 2020 NTA shooting count comparison map"></a><figcaption class="caption">Incident counts: full-year 2021 and 2025, and matched January–September 2025 and 2026. Common count categories support comparison. <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/incident-count-comparisons.svg">Scalable map</a>.</figcaption></figure>
+<figure class="figure"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/redistribution-comparisons.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/Roo100/nyc-shootings-map/main/research/maps/redistribution-comparisons.png" alt="Maps of changes in shooting counts and proportional citywide shares"></a><figcaption class="caption">Absolute count change and percentage-point share change are distinct measures. <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/redistribution-comparisons.svg">Scalable map</a>.</figcaption></figure>
+<p>Exploratory Getis-Ord Gi* analysis uses symmetrized eight-nearest projected centroid neighbors including self, a two-sided normal approximation and Benjamini–Yekutieli adjustment at q ≤ .05. Significant hotspot NTAs changed from 26 to 24 in the full-year comparison (19 persistent), and from 26 to 16 in the matched-period comparison (14 persistent). Sensitivity checks with four and twelve neighbors produce different results. This is not an exact replication of ArcGIS Optimized Hot Spot Analysis.</p>
+<figure class="figure"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/hotspot-comparisons.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/Roo100/nyc-shootings-map/main/research/maps/hotspot-comparisons.png" alt="Four-period exploratory Getis-Ord Gi star hotspot map"></a><figcaption class="caption">Exploratory significant high-count clusters under the specified spatial weights and adjusted threshold. <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/hotspot-comparisons.svg">Scalable map</a>.</figcaption></figure>
+<h2>Demographic context</h2>
+<p>2020–2024 American Community Survey five-year estimates were aggregated from 2,327 whole 2020 census tracts to the 262 NTAs using the official NYC Planning equivalency. The resulting file includes race and Hispanic origin, educational attainment, unemployment and poverty, with count margins of error. The reference period is fixed regardless of selected shooting years. Forty-eight zero-population areas retain null population percentages. Nine citywide benchmark measures reconcile at published precision; individual NTA estimates have not been independently compared to published neighborhood profiles.</p>
+<p>These measures describe neighborhood population context, not the characteristics of shooting victims or offenders. Counts are not population-adjusted risks or measures of perceived safety, and the descriptive analysis does not identify causal effects.</p>
+<h2>Research package and reproducibility</h2>
+<div class="resource"><a href="https://roo100.github.io/nyc-shootings-map/">Interactive research dashboard</a><p>Annual and matched-period scatter plots, neighborhood comparison, filters and ACS context. Public deployment verification pending.</p></div>
+<div class="resource"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/nta2020_shooting_acs2024_companion.csv">Combined shooting and ACS CSV</a> · <a href="https://raw.githubusercontent.com/Roo100/nyc-shootings-map/main/research/demographics/nta2020_shooting_acs2024_companion.csv">Raw CSV</a><p>262 NTA records and 72 variables; compatible with Excel and ArcGIS.</p></div>
+<div class="resource"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/data/nta2020-research.json">Reconciled shooting master dataset</a> · <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/nta2020_acs2024.csv">ACS demographic table</a><p>Separate authoritative data files, including annual and matched-period counts and demographic denominators.</p></div>
+<div class="resource"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/validation.json">Demographic source validation</a> · <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/citywide-benchmark.json">Citywide benchmarks</a> · <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/demographics/tract_to_nta.csv">Tract-to-NTA crosswalk</a><p>Source URLs, checksums, validation rules, approximate count margins of error and geography.</p></div>
+<div class="resource"><a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/gi-star-results.csv">Getis-Ord Gi* results</a> · <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/research/maps/validation.json">Spatial validation report</a> · <a href="https://github.com/Roo100/nyc-shootings-map/tree/main/research/maps">Full-resolution maps</a><p>1,048 area-period observations, sensitivity checks and map files.</p></div>
+<div class="resource"><a href="https://github.com/Roo100/nyc-shootings-map">Research repository</a> · <a href="https://github.com/Roo100/nyc-shootings-map/blob/main/scripts/build-nta2020-demographics.py">ACS aggregation script</a><p>Reproducible acquisition, transformation and validation code.</p></div>
+<p class="table-note">The separate 20-slide PowerPoint and Excel validation companion are prepared but not yet hosted in the repository. The combined CSV and validation reports provide public access to the underlying research data in the meantime.</p>
+<h2>Sources and limitations</h2>
+<p>Source data: <a href="https://data.cityofnewyork.us/resource/5ucz-vwe8.json">NYPD Shootings (2006–Present)</a>; <a href="https://data.cityofnewyork.us/resource/9nt8-h7nd.geojson">NYC Planning 2020 NTA geography</a>; <a href="https://data.cityofnewyork.us/City-Government/2020-Census-Tracts-to-2020-NTAs-and-CDTAs-Equivale/hm78-6dwm">2020 tract equivalency</a>; and <a href="https://www.census.gov/programs-surveys/acs/data/summary-file.html">Census ACS summary files</a>. Interpretive literature includes Weisburd et al. (2004), Peterson and Krivo (2010), Braga et al. (2019), and Bowers et al. (2011). The December revision is descriptive and exploratory; no causal displacement or individual offending conclusions are warranted.</p>
+<p><a href="nyc-shooting-redistribution-brief.html">Archived earlier research brief</a> — superseded geography, statistics and demographic values; retained for historical reference only.</p>
+</article></div></main>
+<footer>Raven O’Joy Leigertwood | <a href="index.html">Return to Portfolio</a></footer>
+</body></html>
