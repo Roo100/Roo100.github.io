@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conservation Criminology | Raven O'Joy Leigertwood</title>
+<meta name="description" content="ArcGIS StoryMap research on rhino poaching and transnational wildlife trafficking in South Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+    :root{
+      --bg:#f7f5f0;
+      --paper:#fcfbf8;
+      --card:#ffffff;
+      --ink:#1e2430;
+      --muted:#5f6775;
+      --rule:#d8d3ca;
+      --navy:#0f1b2d;
+      --shadow:0 10px 28px rgba(20, 26, 40, 0.08);
+      --radius:18px;
+      --max:1160px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    img{
+      display:block;
+      max-width:100%;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(var(--max), 92%);
+      margin:0 auto;
+    }
+
+    header{
+      position:relative;
+      min-height:440px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(247,245,240,0.96) 0%,
+          rgba(247,245,240,0.88) 38%,
+          rgba(247,245,240,0.46) 68%,
+          rgba(247,245,240,0.20) 100%
+        ),
+        url("portfolio-header.png");
+      background-size:cover;
+      background-position:center;
+      color:var(--navy);
+      padding:82px 0 72px;
+      border-bottom:1px solid #ded8ce;
+    }
+
+    .hero-wrap{
+      max-width:760px;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:18px;
+      color:#7a6f63;
+      font-size:12px;
+      letter-spacing:0.13em;
+      text-transform:uppercase;
+      font-weight:600;
+    }
+
+    h1{
+      margin:0;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:clamp(3.6rem, 7vw, 6.6rem);
+      line-height:0.9;
+      font-weight:600;
+      letter-spacing:-0.045em;
+      max-width:760px;
+    }
+
+    .hero-sub{
+      font-size:1rem;
+      color:#7a6f63;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      margin:20px 0 18px;
+      font-weight:600;
+    }
+
+    .hero-note{
+      margin:0;
+      color:#334155;
+      font-size:1.05rem;
+      line-height:1.75;
+      max-width:620px;
+      border-left:3px solid #b98c43;
+      padding-left:22px;
+    }
+
+    main{
+      padding:56px 0 76px;
+    }
+
+    section{
+      margin-bottom:54px;
+    }
+
+    .section-head{
+      margin-bottom:18px;
+    }
+
+    .section-label{
+      font-size:12px;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    h2{
+      margin:0 0 6px;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2.2rem;
+      line-height:1.05;
+      font-weight:600;
+      letter-spacing:-0.02em;
+      color:var(--navy);
+    }
+
+    .section-desc{
+      margin:0;
+      color:var(--muted);
+      font-size:0.98rem;
+    }
+
+    .panel{
+      background:var(--paper);
+      border:1px solid var(--rule);
+      border-radius:20px;
+      padding:28px 30px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel p:last-child{
+      margin-bottom:0;
+    }
+
+    .featured-panel{
+      margin-bottom:28px;
+      background:linear-gradient(135deg, #fcfbf8 0%, #f1eee7 100%);
+      border:1px solid var(--rule);
+      border-radius:22px;
+      padding:32px 34px;
+      box-shadow:var(--shadow);
+    }
+
+    .featured-kicker{
+      margin:0 0 8px;
+      color:#6b7280;
+      text-transform:uppercase;
+      letter-spacing:0.08em;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .featured-panel h3{
+      margin:0 0 12px;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2.15rem;
+      line-height:1;
+      color:var(--navy);
+    }
+
+    .featured-panel p{
+      margin:0;
+      max-width:860px;
+      color:#3f4756;
+    }
+
+    .project-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:28px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid #e7e2d8;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:transform .18s ease, box-shadow .18s ease;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 34px rgba(20, 26, 40, 0.12);
+    }
+
+    .card-image{
+      aspect-ratio:21 / 9;
+      overflow:hidden;
+      background:#e9edf5;
+      border-bottom:1px solid #ebe6dc;
+    }
+
+    .card-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .card-body{
+      padding:22px 22px 24px;
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+
+    .project-type{
+      font-size:11px;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:#6b7280;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    h3{
+      margin:0 0 12px;
+      font-family:'Cormorant Garamond', Georgia, serif;
+      font-size:2rem;
+      line-height:1.02;
+      font-weight:600;
+      letter-spacing:-0.02em;
+      color:var(--navy);
+    }
+
+    .card p{
+      margin:0 0 18px;
+      color:#3f4756;
+      font-size:0.98rem;
+      flex-grow:1;
+    }
+
+    .tags{
+      margin-bottom:18px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      margin:0 6px 8px 0;
+      font-size:12px;
+      border-radius:999px;
+      color:#3d4c67;
+      background:#f0f3f8;
+      border:1px solid #dfe5ee;
+    }
+
+    .button-stack{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:auto;
+    }
+
+    .button{
+      display:inline-block;
+      padding:11px 16px;
+      border-radius:999px;
+      background:#f5f1ea;
+      color:var(--navy);
+      border:1px solid #d8d3ca;
+      font-weight:600;
+      font-size:0.95rem;
+      text-align:center;
+      transition:all .16s ease;
+    }
+
+    .button:hover{
+      background:var(--navy);
+      color:#fff;
+      transform:translateY(-1px);
+    }
+
+    .secondary-button{
+      background:#ffffff;
+      color:var(--navy);
+      border:1px solid #d8d3ca;
+    }
+
+    .secondary-button:hover{
+      background:#f5f1ea;
+      color:var(--navy);
+      transform:translateY(-1px);
+    }
+
+    .skills-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .skill-pill{
+      padding:9px 13px;
+      border:1px solid #ddd8ce;
+      border-radius:999px;
+      background:#fff;
+      color:#404857;
+      font-size:0.94rem;
+    }
+
+    .note-box{
+      background:#fffaf1;
+      border:1px solid #eadfc9;
+      border-left:5px solid #b98c43;
+      border-radius:18px;
+      padding:22px 22px;
+    }
+
+    .note-box p{
+      margin:0;
+      color:#5e4a2a;
+    }
+
+    footer{
+      padding:20px 0 46px;
+      text-align:center;
+      color:#6d7480;
+      font-size:0.95rem;
+    }
+    .footer-email{
+      color:#2f4b66;
+      font-weight:600;
+      border-bottom:1px solid #b9c5d3;
+      text-decoration:none;
+    }
+    .footer-email:hover,
+    .footer-email:focus{
+      color:#1d3550;
+      border-bottom-color:#1d3550;
+    }
+
+    @media (max-width:850px){
+      header{
+        min-height:auto;
+        padding:72px 0 64px;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(247,245,240,0.96) 0%,
+            rgba(247,245,240,0.88) 100%
+          ),
+          url("portfolio-header.png");
+        background-size:cover;
+        background-position:center;
+      }
+
+      .hero-wrap{
+        max-width:100%;
+      }
+
+      .project-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width:720px){
+      header{
+        padding:70px 0 60px;
+      }
+
+      .panel,
+      .featured-panel{
+        padding:22px 22px;
+      }
+
+      h1{
+        font-size:clamp(3rem, 15vw, 4.3rem);
+      }
+
+      h2{
+        font-size:1.9rem;
+      }
+
+      h3{
+        font-size:1.65rem;
+      }
+
+      .featured-panel h3{
+        font-size:1.85rem;
+      }
+    }
+  </style>
+<style>
+.project-hero{background:linear-gradient(120deg,#123d2e,#24543d);color:#fcfbf8;padding:54px 0 46px;min-height:0;border-bottom:5px solid #b98c43}
+.project-hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1;color:#fff}
+.project-hero .eyebrow,.project-hero .hero-sub{color:#ead9b0}
+.project-hero .hero-note{color:#f4f2e9}
+.project-hero a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.primary{background:#174d35;border-color:#174d35;color:#fff}
+.source-list{padding-left:1.3em}.source-list a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.map-number{font-size:12px;letter-spacing:.1em;color:#54705e;text-transform:uppercase;font-weight:600}
+a:focus-visible{outline:3px solid #b98c43;outline-offset:4px}
+</style>
+</head>
+<body>
+<header class="project-hero"><div class="container">
+<a href="index.html">← Research portfolio</a>
+<div style="margin-top:24px"><span class="eyebrow">ICJ 706 · ArcGIS Research · December 2026</span></div>
+<h1>Conservation Criminology</h1>
+<p class="hero-sub">Rhino poaching · Transnational wildlife trafficking</p>
+<p class="hero-note">A Spatiotemporal Analysis of Rhino Poaching and Transnational Wildlife Trafficking in South Africa</p>
+<p>Raven O'Joy Leigertwood · John Jay College of Criminal Justice · Published December 6, 2026</p>
+<div class="button-stack" style="max-width:360px"><a class="button primary" style="text-decoration:none" href="https://storymaps.arcgis.com/stories/01fdce9fcc1148499cac4ccff7ee324f" target="_blank" rel="noopener">Open the published ArcGIS StoryMap</a></div>
+</div></header>
+<main><div class="container">
+<section><div class="section-head"><div class="section-label">Research overview</div><h2>Environmental crime across geographic scales</h2></div>
+<div class="panel"><p>This project applies conservation criminology to examine reported rhino poaching alongside historical, socioeconomic and institutional conditions in South Africa. It extends the spatial analysis to documented transnational wildlife market relationships and recorded international rhino horn seizures.</p><p>Four interactive maps, statistical charts and academic tables support a descriptive analysis of provincial distribution, changes over time, conservation geography and the illicit rhino horn trade.</p><div class="tags"><span class="tag">ArcGIS Online</span><span class="tag">ArcGIS StoryMaps</span><span class="tag">Arcade</span><span class="tag">Conservation Criminology</span><span class="tag">Transnational Organized Crime</span></div></div></section>
+<section><div class="section-head"><div class="section-label">Interactive research</div><h2>Four web maps</h2><p class="section-desc">The published StoryMap is the primary viewing experience. Standalone web maps can require an ArcGIS account for subscriber layers.</p></div><div class="project-grid">
+<article class="card"><div class="card-body"><div class="map-number">Figure 1</div><h3>Provincial Distribution, 2025</h3><p>Reported provincial rhino losses and historical context.</p><div class="button-stack"><a class="button secondary-button" href="https://jjay.maps.arcgis.com/apps/mapviewer/index.html?webmap=5751f736ccfd4889b21b8e4ca2e7b6ca" target="_blank" rel="noopener">Open standalone map</a><a class="button secondary-button" href="https://jjay.maps.arcgis.com/home/item.html?id=5751f736ccfd4889b21b8e4ca2e7b6ca" target="_blank" rel="noopener">View item details</a></div></div></article>
+<article class="card"><div class="card-body"><div class="map-number">Figure 2</div><h3>Spatial Change, 2024–2025</h3><p>Comparative changes in reported provincial losses.</p><div class="button-stack"><a class="button secondary-button" href="https://jjay.maps.arcgis.com/apps/mapviewer/index.html?webmap=ac4c9a341c274fecb2f502aaa34c0a16" target="_blank" rel="noopener">Open standalone map</a><a class="button secondary-button" href="https://jjay.maps.arcgis.com/home/item.html?id=ac4c9a341c274fecb2f502aaa34c0a16" target="_blank" rel="noopener">View item details</a></div></div></article>
+<article class="card"><div class="card-body"><div class="map-number">Figure 3</div><h3>Conservation Geography and Socioeconomic Conditions</h3><p>Protected areas, unemployment, poverty, population density and historical agricultural land ownership.</p><div class="button-stack"><a class="button secondary-button" href="https://jjay.maps.arcgis.com/apps/mapviewer/index.html?webmap=418dda18b2664fa0920139c9ecca50b6" target="_blank" rel="noopener">Open standalone map</a><a class="button secondary-button" href="https://jjay.maps.arcgis.com/home/item.html?id=418dda18b2664fa0920139c9ecca50b6" target="_blank" rel="noopener">View item details</a></div></div></article>
+<article class="card"><div class="card-body"><div class="map-number">Figure 4</div><h3>Transnational Wildlife Trafficking — Global Rhino Horn Trade</h3><p>Country roles, recorded seizures and conceptual international market relationships.</p><div class="button-stack"><a class="button secondary-button" href="https://jjay.maps.arcgis.com/apps/mapviewer/index.html?webmap=2417cdf657de4f5fa0574d6754b8bab3" target="_blank" rel="noopener">Open standalone map</a><a class="button secondary-button" href="https://jjay.maps.arcgis.com/home/item.html?id=2417cdf657de4f5fa0574d6754b8bab3" target="_blank" rel="noopener">View item details</a></div></div></article>
+</div></section>
+<section><div class="section-head"><div class="section-label">Methods</div><h2>Geospatial research methodology</h2></div><div class="panel"><div class="skills-list"><span class="skill-pill">Choropleth mapping</span><span class="skill-pill">Descriptive spatiotemporal comparison</span><span class="skill-pill">Thematic layering</span><span class="skill-pill">Conceptual network visualization</span><span class="skill-pill">Arcade expressions</span></div><p>Prevention implications address commercial wildlife industry oversight, community-based conservation, financial investigations and international cooperation. These are proposed strategies, not evaluated intervention outcomes.</p></div></section>
+<section><div class="section-head"><div class="section-label">Documentation</div><h2>Sources and interpretation</h2></div><div class="panel"><p>Principal sources include South Africa's Department of Forestry, Fisheries and the Environment (DFFE), Statistics South Africa, the 2017 Land Audit Report, CITES CoP20 reporting, and Esri-distributed geographic layers.</p><p><a href="conservation-criminology/source-inventory.md" class="footer-email">Read the source and map inventory</a> for reporting periods, access restrictions and outstanding verification items.</p></div><div class="note-box" style="margin-top:18px"><p>The analysis is descriptive. Separately reported SANParks losses are not allocated to provincial reporting categories. Seizure records do not measure total illicit trade, and conceptual market relationships do not establish verified trafficking routes. Provincial contextual indicators do not establish individual-level behavior, causation or criminal displacement. The historical pop-up series, protected-area vintage and population estimate methodology remain subject to source audit.</p></div></section>
+</div></main>
+<footer>Raven O'Joy Leigertwood · <a class="footer-email" href="index.html">Research portfolio</a></footer>
+</body></html>
