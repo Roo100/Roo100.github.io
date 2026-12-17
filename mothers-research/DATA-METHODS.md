@@ -1,0 +1,3 @@
+# Methods
+
+DOCCS Table 7 records living children by sex. Sum the four positive child-count categories for the numerator. All-women denominator is female_total; known-status denominator is female_total minus unknown_children_status. Annual percentages are calculated separately. The unweighted eight-year means are 71.0063% and 71.4909%, respectively. Snapshots are not unique persons across years. Age and sentence measures describe female custody context, not mothers specifically. Later Proximity to Minor Children reports have different definitions and dates; do not append them. Facility points are contextual, not prevalence estimates. State outline remains schematic.
