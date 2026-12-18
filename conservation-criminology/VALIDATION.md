@@ -1,6 +1,6 @@
 # Research Validation Record
 
-Audit dates: December 16–17, 2026. Original research edition: December 2026.
+Audit dates: December 16–18, 2026. Original research edition: December 2026.
 
 ## Completed checks
 
@@ -42,3 +42,9 @@ A successful item checker and publicly shared map items do not independently est
 Preserve the original December 2026 research edition. Documentation revisions are separate from revisions to research data. No new observations, boundary datasets or modeled values have been introduced. The research remains a descriptive analysis.
 
 See [source inventory](source-inventory.md) and [change log](CHANGELOG.md).
+
+## December 18 follow-up
+
+- Recovered the direct Statistics South Africa poverty report link; see the source inventory.
+- The public portfolio landing page returned HTTP 200 with no uncaught page errors at desktop and mobile viewport sizes in [production browser audit 50395267109](https://github.com/Roo100/Roo100.github.io/actions/runs/50395267109). This test did not independently open the StoryMap or its standalone ArcGIS maps. TV-003, TV-004 and TV-007 remain open for those dependencies.
+- No ArcGIS permissions, saved configurations, geographic datasets or research values changed.
