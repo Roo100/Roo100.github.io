@@ -1,0 +1,27 @@
+name: 311 yearly source probe
+on:
+  push:
+    branches: [fix/311-dashboard-reliability-2026-12-18]
+    paths: ['.github/workflows/311-yearly-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query year partitions
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,concurrent.futures
+          def get(year):
+            try:
+              params={'$select':'borough,complaint_type,count(*) as count','$where':f"created_date >= '{year}-01-01T00:00:00' AND created_date < '{year+1}-01-01T00:00:00' AND complaint_type in('Noise - Residential','Noise - Street/Sidewalk','Noise - Commercial','Noise - Vehicle','Noise - Park','Noise - House of Worship') AND borough in('BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND')",'$group':'borough,complaint_type','$limit':'1000'}
+              req=urllib.request.Request('https://data.cityofnewyork.us/resource/erm2-nwe9.json?'+urllib.parse.urlencode(params),headers={'User-Agent':'Portfolio source verification','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=90) as r:
+                rows=json.load(r)
+                return 'YEAR_JSON '+json.dumps({'year':year,'rows':rows},separators=(',',':'))
+            except Exception as e: return 'YEAR_ERROR '+str(year)+' '+repr(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for result in pool.map(get,range(2020,2027)): print(result,flush=True)
+          PY

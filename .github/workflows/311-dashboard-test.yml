@@ -1,0 +1,59 @@
+name: 311 dashboard acceptance
+on:
+  push:
+    branches: [fix/311-dashboard-reliability-2026-12-18]
+    paths: ['nyc-311-noise-gentrification/**','.github/workflows/311-dashboard-test.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser acceptance
+        run: |
+          python -m http.server 8000 > /tmp/server.log 2>&1 &
+          cat > test.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const geos=['05000US36005','05000US36047','05000US36061','05000US36081','05000US36085'];
+          const boroughs=['BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND'];
+          const estimates={B01003:{B01003001:100000},B19013:{B19013001:50000},B17001:{B17001001:100000,B17001002:20000},B25064:{B25064001:1500},B25003:{B25003001:50000,B25003003:25000},B03002:{B03002001:100000,B03002003:40000}};
+          const data=Object.fromEntries(geos.map(g=>[g,Object.fromEntries(Object.entries(estimates).map(([k,v])=>[k,{estimate:v}]))]));
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              let fail=false,partial=false;
+              await page.route('https://data.cityofnewyork.us/**',r=>fail?r.abort():r.fulfill({json:boroughs.map((borough,i)=>({year:String(new Date().getFullYear()),borough,count:String(100+i)}))}));
+              await page.route('https://api.censusreporter.org/**',r=>fail?r.abort():r.fulfill({json:{data:partial?{[geos[0]]:data[geos[0]]}:data}}));
+              await page.goto('http://localhost:8000/nyc-311-noise-gentrification/');
+              await page.waitForFunction(()=>document.querySelectorAll('#boroughTable tr').length===5);
+              assert.equal(await page.locator('#totalCalls').innerText(),'510');
+              assert.equal(await page.locator('#boroughMap button').count(),5);
+              assert.equal(await page.locator('.chart svg').count(),3);
+              await page.locator('#boroughMap button').first().click();
+              await page.selectOption('#trendBorough','Queens');
+              partial=true;await page.click('#refreshButton');
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('unverified sample demographics')||document.querySelector('#status').textContent.includes('saved Census Reporter'));
+              fail=true;await page.click('#refreshButton');
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('DEMONSTRATION')||document.querySelector('#status').textContent.includes('Saved NYC Open Data'));
+              assert.equal(await page.locator('#boroughTable tr').count(),5);
+              while(await page.locator('.noise-types input:checked').count())await page.locator('.noise-types input:checked').first().uncheck();
+              await page.click('#refreshButton');
+              assert.equal(await page.locator('#boroughTable tr').count(),0);
+              assert.match(await page.locator('#status').innerText(),/Select at least one/);
+              assert.deepEqual(errors,[]);
+              console.log('PASS '+width+' live fixture, partial ACS, offline, no selection, charts and controls');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node test.cjs
