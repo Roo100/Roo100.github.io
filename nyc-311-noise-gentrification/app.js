@@ -76,39 +76,113 @@ function setupControls() {
   trendSelect.value = state.selectedTrend;
 }
 
+let requestSequence = 0;
+
 async function loadAndRender() {
-  setStatus("Loading live 311 complaint counts and Census indicators...");
+  const request = ++requestSequence;
   const years = getYearRange();
   const types = getSelectedNoiseTypes();
+  const button = document.getElementById("refreshButton");
   if (!types.length) {
-    setStatus("Select at least one noise complaint type.");
+    button.disabled = false;
+    clearDashboard();
+    setStatus("Select at least one noise complaint type, then refresh.");
     return;
   }
+  button.disabled = true;
+  clearDashboard();
+  state.sourceMode = "loading";
+  setStatus("Loading 311 complaint counts and Census indicators (up to 15 seconds per connection)...");
+  try {
+    const [trendResult, demoResult] = await Promise.allSettled([
+      fetchNoiseTrend(years.start, years.end, types),
+      fetchCensusReporter(),
+    ]);
+    if (request !== requestSequence) return;
+    let trend, demographics, noiseLabel, demoLabel;
+    if (trendResult.status === "fulfilled") {
+      trend = normalizeTrend(trendResult.value);
+      noiseLabel = "Live 311 counts for " + years.start + "–" + years.end;
+    } else {
+      console.warn("311 connection unavailable", trendResult.reason);
+      const snapshot = await fetchJson("./source-snapshot.json").catch(() => null);
+      if (request !== requestSequence) return;
+      if (snapshot && Array.isArray(snapshot.noise) && years.start >= snapshot.startYear && years.end <= snapshot.endYear) {
+        trend = normalizeTrend(snapshot.noise.filter(r => Number(r.year) >= years.start && Number(r.year) <= years.end && types.includes(r.complaint_type)));
+        noiseLabel = "Saved NYC Open Data snapshot (" + snapshot.retrieved + "), " + years.start + "–" + years.end;
+      } else {
+        trend = FALLBACK.trend.map(([year, borough, calls]) => ({ year, borough, calls }));
+        noiseLabel = "DEMONSTRATION ONLY: unverified embedded sample, 2024 totals and 2020–2024 trend; year/type filters not applied";
+      }
+    }
+    if (demoResult.status === "fulfilled") {
+      demographics = demoResult.value;
+      demoLabel = "live Census Reporter ACS indicators";
+    } else {
+      console.warn("ACS connection unavailable", demoResult.reason);
+      const snapshot = await fetchJson("./source-snapshot.json").catch(() => null);
+      if (request !== requestSequence) return;
+      if (snapshot && validDemographics(snapshot.demographics)) {
+        demographics = snapshot.demographics;
+        demoLabel = "saved Census Reporter ACS indicators (" + snapshot.retrieved + ")";
+      } else {
+        demographics = FALLBACK.demographics;
+        demoLabel = "unverified sample demographics; derived rates and pressure scores are illustrative";
+      }
+    }
+    const sampleNoise = noiseLabel.startsWith("DEMONSTRATION");
+    const sampleDemo = demoLabel.startsWith("unverified");
+    const aggregate = Object.fromEntries(BOROUGHS.map(b => [b, 0]));
+    if (sampleNoise) {
+      for (const row of FALLBACK.noise) aggregate[row.borough] = row.count;
+    } else {
+      for (const row of trend) aggregate[row.borough] += row.calls;
+    }
+    state.trend = sampleNoise ? trend : completeTrend(trend, years);
+    state.combined = combineData(BOROUGHS.map(borough => ({borough, count: aggregate[borough]})), demographics);
+    state.sourceMode = sampleNoise || sampleDemo ? "sample" : "data";
+    renderAll();
+    if (state.sourceMode === "sample") {
+      document.getElementById("communityReadout").textContent = "Illustrative output only. One or more sources are unavailable; sample figures and derived scores must not be cited as research findings.";
+    }
+    setStatus(noiseLabel + "; " + demoLabel + ".");
+  } catch (error) {
+    if (request !== requestSequence) return;
+    console.error("Dashboard rendering failed", error);
+    clearDashboard();
+    setStatus("Unable to display the selected data. Please refresh to retry.");
+  } finally {
+    if (request === requestSequence) button.disabled = false;
+  }
+}
 
-  const [noiseResult, trendResult, demoResult] = await Promise.allSettled([
-    fetchNoiseCounts(years.start, years.end, types),
-    fetchNoiseTrend(years.start, years.end, types),
-    fetchCensusReporter(),
-  ]);
+function clearDashboard() {
+  state.combined = [];
+  state.trend = [];
+  for (const id of ["totalCalls", "highestRate", "highestVulnerability", "highestRentChange"]) document.getElementById(id).textContent = "—";
+  for (const id of ["boroughMap", "rateChart", "scatterChart", "trendChart", "boroughTable"]) document.getElementById(id).replaceChildren();
+  document.getElementById("communityReadout").textContent = "Waiting for data.";
+}
 
-  const live311 = noiseResult.status === "fulfilled" && trendResult.status === "fulfilled";
-  const liveDemo = demoResult.status === "fulfilled";
-  if (!live311) console.error(noiseResult.reason || trendResult.reason);
-  if (!liveDemo) console.error(demoResult.reason);
+function completeTrend(rows, years) {
+  const totals = new Map();
+  for (const row of rows) {
+    const key = row.year + "|" + row.borough;
+    totals.set(key, (totals.get(key) || 0) + row.calls);
+  }
+  const result = [];
+  for (let year = years.start; year <= years.end; year++) {
+    for (const borough of BOROUGHS) result.push({year: String(year), borough, calls: totals.get(year + "|" + borough) || 0});
+  }
+  return result;
+}
 
-  const noise = live311 ? noiseResult.value : FALLBACK.noise;
-  state.trend = live311
-    ? normalizeTrend(trendResult.value)
-    : FALLBACK.trend.map(([year, borough, calls]) => ({ year, borough, calls }));
-  state.combined = combineData(noise, liveDemo ? demoResult.value : FALLBACK.demographics);
-  state.sourceMode = live311 && liveDemo ? "live" : live311 ? "live-311" : liveDemo ? "live-census" : "sample";
-  renderAll();
-
-  const statusParts = [
-    live311 ? `Live 311 counts loaded for ${years.start}-${years.end}` : "using sample 311 counts",
-    liveDemo ? "live Census Reporter indicators loaded" : "using embedded Census sample indicators",
-  ];
-  setStatus(`${statusParts.join("; ")}.`);
+function validDemographics(demo) {
+  return !!demo && BOROUGHS.every(b => {
+    const d = demo[b];
+    return d && ["population","income","rent"].every(k => Number.isFinite(d[k]) && d[k] > 0)
+      && ["povertyRate","renterRate","pocRate"].every(k => Number.isFinite(d[k]) && d[k] >= 0 && d[k] <= 1);
+  });
 }
 
 function getYearRange() {
@@ -149,7 +223,9 @@ async function fetchNoiseTrend(startYear, endYear, types) {
     $group: "year,borough",
     $order: "year,borough",
   });
-  return fetchJson(`${NYC_311}?${params}`);
+  const rows = await fetchJson(`${NYC_311}?${params}`);
+  if (!Array.isArray(rows) || rows.some(r => !BOROUGHS.includes(titleBorough(r.borough)) || !Number.isInteger(Number(r.year)) || Number(r.year) < startYear || Number(r.year) > endYear || !Number.isFinite(Number(r.count)) || Number(r.count) < 0)) throw new Error("Invalid 311 trend response");
+  return rows;
 }
 
 async function fetchCensusReporter() {
@@ -158,7 +234,7 @@ async function fetchCensusReporter() {
     geo_ids: Object.keys(GEO_TO_BOROUGH).join(","),
   });
   const payload = await fetchJson(`${CENSUS_REPORTER}?${params}`);
-  return Object.entries(payload.data).reduce((memo, [geoId, tables]) => {
+  const result = Object.entries(payload.data).reduce((memo, [geoId, tables]) => {
     const borough = GEO_TO_BOROUGH[geoId];
     if (!borough) return memo;
     const totalPoverty = censusValue(tables, "B17001", "B17001001");
@@ -177,16 +253,24 @@ async function fetchCensusReporter() {
     };
     return memo;
   }, {});
+  if (!validDemographics(result)) throw new Error("Incomplete ACS borough data");
+  return result;
 }
 
 function censusValue(tables, table, column) {
-  return num(tables?.[table]?.estimate?.[column]);
+  const value = tables?.[table]?.estimate?.[column];
+  if (value === null || value === undefined || !Number.isFinite(Number(value)) || Number(value) < 0) throw new Error("Missing ACS estimate " + column);
+  return Number(value);
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-  return response.json();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(url, {signal: controller.signal});
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    return await response.json();
+  } finally { clearTimeout(timer); }
 }
 
 function combineData(noiseRows, currentDemo) {
