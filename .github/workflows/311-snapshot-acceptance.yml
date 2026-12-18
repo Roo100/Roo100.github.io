@@ -1,0 +1,55 @@
+name: 311 snapshot acceptance
+on:
+  push:
+    branches: [fix/311-dashboard-local-data-2026-12-18]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify offline source snapshot
+        run: |
+          python -m http.server 8000 > /tmp/server.log 2>&1 &
+          cat > test.cjs <<'EOF'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict');
+          const data=require('./nyc-311-noise-gentrification/source-snapshot.json');
+          const expected=(start,end,types)=>data.noise.filter(r=>r.year>=start&&r.year<=end&&types.includes(r.complaint_type)).reduce((s,r)=>s+r.count,0);
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const width of [390,1440]){
+              const page=await browser.newPage({viewport:{width,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.route('https://data.cityofnewyork.us/**',r=>r.abort());
+              await page.route('https://api.censusreporter.org/**',r=>r.abort());
+              await page.goto('http://localhost:8000/nyc-311-noise-gentrification/');
+              await page.waitForFunction(()=>document.querySelectorAll('#boroughTable tr').length===5);
+              assert.match(await page.locator('#status').innerText(),/snapshot retrieved/);
+              await page.selectOption('#startYear','2024');await page.selectOption('#endYear','2024');
+              const types=await page.locator('.noise-types input:checked').evaluateAll(es=>es.map(e=>e.value));
+              await page.click('#refreshButton');
+              await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('2024–2024'));
+              assert.equal(Number((await page.locator('#totalCalls').innerText()).replaceAll(',','')),expected(2024,2024,types));
+              assert.equal(await page.locator('#boroughMap button').count(),5);
+              assert.equal(await page.locator('.chart svg').count(),3);
+              while(await page.locator('.noise-types input:checked').count())await page.locator('.noise-types input:checked').first().uncheck();
+              await page.locator('.noise-types input[value="Noise - Park"]').check();
+              await page.click('#refreshButton');
+              await page.waitForFunction(()=>document.querySelectorAll('#boroughTable tr').length===5);
+              assert.equal(Number((await page.locator('#totalCalls').innerText()).replaceAll(',','')),expected(2024,2024,['Noise - Park']));
+              await page.locator('#boroughMap button').first().click();await page.selectOption('#trendBorough','Queens');
+              await page.locator('.noise-types input[value="Noise - Park"]').uncheck();await page.click('#refreshButton');
+              assert.equal(await page.locator('#boroughTable tr').count(),0);
+              assert.deepEqual(errors,[]);
+              console.log('PASS '+width+' snapshot, year/type filters, map, charts, empty selection, external APIs blocked');
+              await page.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node test.cjs
