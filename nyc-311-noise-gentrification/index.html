@@ -45,8 +45,8 @@
             <label><input type="checkbox" value="Noise - Park" /> Park</label>
             <label><input type="checkbox" value="Noise - House of Worship" /> House of worship</label>
           </fieldset>
-          <button id="refreshButton" type="button">Refresh data</button>
-          <p id="status" class="status" role="status">Preparing live data connection.</p>
+          <button id="refreshButton" type="button">Apply filters</button>
+          <p id="status" class="status" role="status">Preparing source data.</p>
         </section>
       </div>
     </header>
@@ -172,12 +172,12 @@
           <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9" target="_blank" rel="noreferrer">NYC Open Data 311 Service Requests from 2020 to Present</a>.
           Demographic and housing indicators come from the
           <a href="https://api.censusreporter.org/1.0/data/show/latest?table_ids=B01003,B19013,B17001,B25064,B25003,B03002&amp;geo_ids=05000US36005,05000US36047,05000US36061,05000US36081,05000US36085" target="_blank" rel="noreferrer">Census Reporter ACS API</a>.
-          If a live source is unavailable, the status message identifies any saved or illustrative data. Illustrative figures are not verified research observations. Borough-level patterns are broad;
+          The dashboard uses a saved NYC Open Data snapshot retrieved December 18, 2026 (2020–2026, latest year partial) and ACS 2020–2024 estimates. If a live source is unavailable, the status message identifies any saved or illustrative data. Illustrative figures are not verified research observations. Borough-level patterns are broad;
           neighborhood, tract, or NTA analysis would be stronger for a formal paper.
         </p>
       </section>
     </main>
 
-    <script src="./app.js?v=20261218-2"></script>
+    <script src="./app.js?v=20261218-3"></script>
   </body>
 </html>
