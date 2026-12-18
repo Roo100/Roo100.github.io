@@ -45,7 +45,7 @@ jobs:
               fail=true;await page.click('#refreshButton');
               await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('DEMONSTRATION')||document.querySelector('#status').textContent.includes('Saved NYC Open Data'));
               assert.equal(await page.locator('#boroughTable tr').count(),5);
-              for(const c of await page.locator('.noise-types input:checked').all())await c.uncheck();
+              while(await page.locator('.noise-types input:checked').count())await page.locator('.noise-types input:checked').first().uncheck();
               await page.click('#refreshButton');
               assert.equal(await page.locator('#boroughTable tr').count(),0);
               assert.match(await page.locator('#status').innerText(),/Select at least one/);
