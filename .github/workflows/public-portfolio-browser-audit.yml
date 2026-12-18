@@ -1,0 +1,52 @@
+name: Public portfolio browser audit
+on:
+  push:
+    branches: [review/public-browser-audit-2026-12-18]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test deployed public pages without authentication
+        run: |
+          cat > audit.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const base='https://roo100.github.io/';
+            const paths=['','conservation-criminology.html','nyc-shooting-redistribution-research-2026.html','nyc-shootings-map/','ny-mothers-incarceration-dashboard.html','nys-doccs-recidivism-dashboard.html','literature-tracker/','nyc-311-noise-gentrification/','nyc-housing-intelligence-map/','nycha-grocery-proximity-dashboard.html','NYC-Youth-Asthma-/','NYC-political-demographic-map/','eurostat-crime-prison-indicators-map/','icj706-illicit-trade-terrorism/','my-college-launchpad/','mega-tvx-learning-lab.html'];
+            let failures=0;
+            for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+              const ctx=await browser.newContext({viewport});
+              for(let i=0;i<paths.length;i+=4) await Promise.all(paths.slice(i,i+4).map(async path=>{
+                const page=await ctx.newPage(); const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                try{
+                  const res=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:35000});
+                  await page.waitForTimeout(1500);
+                  const title=await page.title(),body=await page.locator('body').innerText({timeout:10000});
+                  const result={viewport:viewport.width,path:path||'/',status:res?.status(),title,bodyLength:body.length,errors};
+                  if(!path)result.featuredMothers=await page.locator('#incarcerated-mothers a').getAttribute('href');
+                  if(path==='ny-mothers-incarceration-dashboard.html'){
+                    await page.locator('#trendChart .trend-dot').first().waitFor({timeout:10000});
+                    result.trendDots=await page.locator('#trendChart .trend-dot').count();
+                    await page.selectOption('#yearSelect','2021');result.count2021=(await page.locator('#kpiCards').innerText()).includes('920');
+                    const dl=page.waitForEvent('download',{timeout:10000});await page.click('#downloadBtn');result.csv=(await dl).suggestedFilename();
+                    if(result.trendDots!==8||!result.count2021||!result.csv.endsWith('.csv'))failures++;
+                  }
+                  if(!res?.ok()||body.length<40||errors.length||(!path&&result.featuredMothers!=='ny-mothers-incarceration-dashboard.html'))failures++;
+                  console.log('AUDIT '+JSON.stringify(result));
+                }catch(e){failures++;console.log('AUDIT '+JSON.stringify({viewport:viewport.width,path,error:String(e)}));}finally{await page.close();}
+              }));
+              await ctx.close();
+            }
+            await browser.close();console.log('AUDIT_FAILURES '+failures);if(failures)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          EOF
+          node audit.cjs
