@@ -21,7 +21,7 @@ See [source inventory](source-inventory.md) for direct annual report links. Coun
 
 - [Browser acceptance run 50109091284](https://github.com/Roo100/Roo100.github.io/actions/runs/50109091284) succeeded for review head `667b7c7af03fb3e92933c830c8d46c9b586d46a6`. The test exercises two viewport sizes, trend selector, 2014 and 2021 counts, CSV download, documentation HTTP responses and the featured homepage link on a local HTTP server.
 - [PR #7](https://github.com/Roo100/Roo100.github.io/pull/7) merged December 18, 2026. [Pages run 50314475122](https://github.com/Roo100/Roo100.github.io/actions/runs/50314475122) succeeded for merge commit `8192bfd4d1d0249600d3618774308af3accca75c`.
-- Independent anonymous post-deployment browser rendering remains unverified.
+- Independent anonymous production-browser audit [run 50395267109](https://github.com/Roo100/Roo100.github.io/actions/runs/50395267109) passed on December 18, 2026. Chromium loaded the deployed homepage and 15 project endpoints at desktop (1440 × 900) and mobile (390 × 844) viewports: 32 HTTP 200 page checks, zero uncaught page errors and zero test failures. The featured homepage link, eight trend points, 2021 mother count of 920 and CSV download were confirmed at both sizes. This is a page-load smoke test for the other projects, not exhaustive interaction or dependent ArcGIS layer validation.
 
 ## Remaining geography and scope checks
 
