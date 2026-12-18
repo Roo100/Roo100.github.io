@@ -422,15 +422,15 @@
   <header>
     <a class="top-link" href="index.html">← Back to Portfolio</a>
     <h1>7 in 10: NYS Incarcerated Mothers Dashboard</h1>
-    <p>Confirmed NYS DOCCS counts only (2014-2021). This dashboard centers one core pattern: about 7 in 10 women in custody are mothers, with year-to-year variation and changing overall custody totals.</p>
-    <p class="series-stop-note"><strong>Why this series stops in 2021:</strong> DOCCS has not produced the post-2021 published Table 7 series used for this dashboard’s mothers-count measure. The project therefore ends at the last produced/confirmed year in that sequence (2021) and does not estimate later values.</p>
+    <p>Confirmed NYS DOCCS counts only (2014-2021). This dashboard centers one core pattern: about 7 in 10 women in custody were recorded as having living children during 2014–2021, with year-to-year variation and changing overall custody totals.</p>
+    <p class="series-stop-note"><strong>Reporting scope:</strong> This January 1 Table 7 series ends in 2021. Later DOCCS Proximity to Minor Children legislative reports use different dates and categories and are not combined with this series.</p>
   </header>
 
   <main>
     <section class="panel hero">
       <div class="hero-copy">
         <span class="kicker">Core Finding</span>
-        <h2 id="heroHeadline">About 7 in 10 women in NY custody are mothers</h2>
+        <h2 id="heroHeadline">2014–2021: About 7 in 10 women in NY custody were recorded as mothers</h2>
         <p id="heroSummary"></p>
       </div>
       <div class="hero-dots-wrap" aria-label="7 in 10 visual">
@@ -484,7 +484,7 @@
 
     <section class="panel">
       <h3>Where Women Are Held in NYS</h3>
-      <p class="note">Facility context map for women’s facilities in this series period: Albion (Orleans County), Bedford Hills (Westchester County), and Taconic (Westchester County). Location markers are map-context points, not admissions shares.</p>
+      <p class="note">Schematic facility context map, 2021 reference period; boundary and coordinates are approximate: Albion (Orleans County), Bedford Hills (Westchester County), and Taconic (Westchester County). Location markers are map-context points, not admissions shares.</p>
       <svg id="facilityMap" class="chart tall" role="img" aria-label="Map showing NYS women correctional facility locations"></svg>
     </section>
 
@@ -510,12 +510,12 @@
     </section>
 
     <section class="panel">
-      <h3>Source Documents</h3>
+      <h3>Research documentation</h3><p><a href="mothers-research/README.md">Overview</a> · <a href="mothers-research/DATA-METHODS.md">Methods</a> · <a href="mothers-research/DATA-DICTIONARY.md">Data dictionary</a> · <a href="mothers-research/source-inventory.md">Sources</a> · <a href="mothers-research/VALIDATION.md">Validation</a> · <a href="mothers-research/CHANGELOG.md">Change log</a> · <a href="mothers-research/ny_mothers_complete_2014_2021.csv" download>Complete CSV</a></p><h3>Source Documents</h3>
       <div class="source-list" id="sourceList"></div>
     </section>
 
     <div class="footer">
-      <strong>Method note:</strong> Mothers counts come from NYS DOCCS Under Custody Report Table 7 (number of living children by sex). Age and sentence context fields are from the same report year tables for women. The displayed series ends at 2021 because DOCCS has not produced the subsequent published Table 7 series used by this dashboard. No modeled estimates are used.<br/>
+      <strong>Method note:</strong> Mothers counts come from NYS DOCCS Under Custody Report Table 7 (number of living children by sex). Age and sentence context fields are from the same report year tables for women. The January 1 Table 7 series ends in 2021; later legislative reports are separate. Age and sentence fields describe female custody population context, not mothers specifically; annual source verification remains partial. No modeled estimates are used.<br/>
       <strong>Contact:</strong> <a class="footer-email" href="mailto:raven.leigertwood@jjay.cuny.edu">raven.leigertwood@jjay.cuny.edu</a>
     </div>
   </main>
@@ -582,24 +582,24 @@ const FACILITIES = [
   {
     name: "Albion Correctional Facility",
     county: "Orleans",
-    lat: 43.246,
-    lon: -78.194,
+    lat: 43.24296,
+    lon: -78.21402,
     type: "Medium security (female)",
     source_url: "https://doccs.ny.gov/location/albion-correctional-facility"
   },
   {
     name: "Bedford Hills Correctional Facility",
     county: "Westchester",
-    lat: 41.241,
-    lon: -73.696,
+    lat: 41.23888,
+    lon: -73.68078,
     type: "Maximum security (female)",
     source_url: "https://doccs.ny.gov/location/bedford-hills-correctional-facility"
   },
   {
     name: "Taconic Correctional Facility",
     county: "Westchester",
-    lat: 41.236,
-    lon: -73.688,
+    lat: 41.24417,
+    lon: -73.67867,
     type: "Medium security (female)",
     source_url: "https://doccs.ny.gov/location/taconic-correctional-facility"
   }
@@ -613,7 +613,7 @@ const trendPanel = document.getElementById("trendPanel");
 yearSelect.innerHTML = rows.map((r,i) => `<option value="${r.year}" ${i===rows.length-1?"selected":""}>${r.year}</option>`).join("");
 
 function initHero(){
-  document.getElementById("heroSummary").textContent = `Period average is ${pct(avgShare)} across confirmed 2014-2021 NYS counts. Range: ${pct(Math.min(...rows.map(r=>r.mothers_share_total)))} to ${pct(Math.max(...rows.map(r=>r.mothers_share_total)))}.`;
+  document.getElementById("heroSummary").textContent = `Unweighted mean of eight annual all-women percentages is ${pct(avgShare)} across confirmed 2014-2021 NYS counts. Range: ${pct(Math.min(...rows.map(r=>r.mothers_share_total)))} to ${pct(Math.max(...rows.map(r=>r.mothers_share_total)))}.`;
   const dotsWrap = document.getElementById("heroDots");
   dotsWrap.innerHTML = "";
   for (let i = 1; i <= 10; i++) {
@@ -694,12 +694,13 @@ function drawTrend(svg, selectedYear){
   svg.appendChild(svgEl("line", {x1:m.l, y1:m.t, x2:m.l, y2:h-m.b, class:"axis"}));
 
   const y70 = y(70);
-  const yAvg = y(avgShare);
+  const selectedAverage = values.reduce((sum,v)=>sum+v,0)/values.length;
+  const yAvg = y(selectedAverage);
   svg.appendChild(svgEl("line", {x1:m.l, y1:y70, x2:w-m.r, y2:y70, stroke:COLORS.ink, "stroke-width":"2", "stroke-dasharray":"9 7"}));
   svg.appendChild(svgEl("line", {x1:m.l, y1:yAvg, x2:w-m.r, y2:yAvg, stroke:COLORS.tealSoft, "stroke-width":"1.7", "stroke-dasharray":"3 8"}));
 
   text(svg, w - m.r - 2, y70 - 7, "70% benchmark", "svg-text", "end");
-  text(svg, w - m.r - 2, yAvg - 7, `Period average: ${pct(avgShare)}`, "svg-text", "end");
+  text(svg, w - m.r - 2, yAvg - 7, `Period average: ${pct(selectedAverage)}`, "svg-text", "end");
 
   const pathD = rows.map((r,i) => `${i?"L":"M"}${x(i)},${y(r[valKey])}`).join(" ");
   svg.appendChild(svgEl("path", {d:pathD, class:"trend-line"}));

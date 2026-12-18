@@ -1,0 +1,3 @@
+# Validation
+
+Eight annual rows retained from original embedded dashboard data. Count identities and both percentage calculations checked. Age/sentence source checks completed for 2017 maximum, 2018 minimum, 2019 minimum and maximum, 2020 minimum and maximum, 2021 age and minimum. Remaining 16 observations retain original values pending independent source verification. 2021 facility classifications: Albion medium, Bedford Hills maximum, Taconic medium. Census geometry extraction and validation pending. Long-format ArcGIS item identifier not recorded; both CSV items private. Post-2021 reports require separate methodology review. Browser acceptance and production checks pending.
