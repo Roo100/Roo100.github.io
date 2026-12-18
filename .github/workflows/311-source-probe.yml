@@ -1,0 +1,29 @@
+name: 311 source probe
+on:
+  push:
+    branches: [fix/311-dashboard-reliability-2026-12-18]
+    paths: ['.github/workflows/311-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check upstream endpoints
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, json
+          urls = {
+            '311': ('https://data.cityofnewyork.us/resource/erm2-nwe9.json', {'$select':'date_extract_y(created_date) as year,borough,complaint_type,count(*) as count','$where':"created_date >= '2020-01-01T00:00:00' AND complaint_type in('Noise - Residential','Noise - Street/Sidewalk','Noise - Commercial','Noise - Vehicle','Noise - Park','Noise - House of Worship') AND borough in('BRONX','BROOKLYN','MANHATTAN','QUEENS','STATEN ISLAND')",'$group':'year,borough,complaint_type','$limit':'1000'}),
+            'ACS': ('https://api.censusreporter.org/1.0/data/show/latest', {'table_ids':'B01003,B19013,B17001,B25064,B25003,B03002','geo_ids':'05000US36005,05000US36047,05000US36061,05000US36081,05000US36085'})
+          }
+          for name,(url,params) in urls.items():
+            try:
+              req=urllib.request.Request(url+'?'+urllib.parse.urlencode(params),headers={'User-Agent':'Portfolio source verification','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=45) as res:
+                data=json.load(res)
+                print(name+' HTTP '+str(res.status))
+                print(name+'_JSON '+json.dumps(data,separators=(',',':')))
+            except Exception as e:
+              print(name+' ERROR '+repr(e))
+          PY
