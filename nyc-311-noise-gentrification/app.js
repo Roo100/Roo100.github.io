@@ -94,6 +94,22 @@ async function loadAndRender() {
   state.sourceMode = "loading";
   setStatus("Loading 311 complaint counts and Census indicators (up to 15 seconds per connection)...");
   try {
+    // Use the retrieved, same-origin source snapshot for covered years. This
+    // avoids slow aggregate queries on every filter change.
+    const saved = await fetchJson("./source-snapshot.json").catch(() => null);
+    if (request !== requestSequence) return;
+    if (saved && Array.isArray(saved.noise) && validDemographics(saved.demographics)
+        && years.start >= saved.startYear && years.end <= saved.endYear) {
+      const selected = normalizeTrend(saved.noise.filter(r => Number(r.year) >= years.start && Number(r.year) <= years.end && types.includes(r.complaint_type)));
+      state.trend = completeTrend(selected, years);
+      const totals = Object.fromEntries(BOROUGHS.map(b => [b, 0]));
+      for (const row of state.trend) totals[row.borough] += row.calls;
+      state.combined = combineData(BOROUGHS.map(borough => ({borough, count: totals[borough]})), saved.demographics);
+      state.sourceMode = "data";
+      renderAll();
+      setStatus("NYC Open Data snapshot retrieved " + saved.retrieved + "; ACS 2020–2024. Filters applied: " + years.start + "–" + years.end + (years.end === saved.endYear ? "; latest year is partial through retrieval date." : "."));
+      return;
+    }
     const [trendResult, demoResult] = await Promise.allSettled([
       fetchNoiseTrend(years.start, years.end, types),
       fetchCensusReporter(),
