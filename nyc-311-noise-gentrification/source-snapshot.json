@@ -1,0 +1,52 @@
+{
+  "retrieved": "2026-12-18",
+  "acsRelease": {
+    "id": "acs2024_5yr",
+    "name": "ACS 2024 5-year",
+    "years": "2020-2024"
+  },
+  "demographics": {
+    "Bronx": {
+      "population": 1404779,
+      "income": 48676,
+      "povertyRate": 0.27814994832603257,
+      "rent": 1458,
+      "renterRate": 0.7993353304624602,
+      "pocRate": 0.9128951956143991
+    },
+    "Brooklyn": {
+      "population": 2631580,
+      "income": 80263,
+      "povertyRate": 0.19134824688362592,
+      "rent": 1833,
+      "renterRate": 0.7050123424762383,
+      "pocRate": 0.6393003442798623
+    },
+    "Manhattan": {
+      "population": 1629477,
+      "income": 103931,
+      "povertyRate": 0.16524508369221336,
+      "rent": 2197,
+      "renterRate": 0.7494709494385704,
+      "pocRate": 0.544592528768433
+    },
+    "Queens": {
+      "population": 2323052,
+      "income": 86136,
+      "povertyRate": 0.12903994050894804,
+      "rent": 1956,
+      "renterRate": 0.5513749653687323,
+      "pocRate": 0.7682062218150949
+    },
+    "Staten Island": {
+      "population": 494956,
+      "income": 98333,
+      "povertyRate": 0.11486727794795606,
+      "rent": 1733,
+      "renterRate": 0.32257856737148444,
+      "pocRate": 0.4445061783269624
+    }
+  },
+  "source": "https://api.censusreporter.org/1.0/data/show/latest",
+  "verification": "GitHub Actions source probe 50403262215; HTTP 200; five county records. No 311 snapshot: upstream request timed out."
+}
