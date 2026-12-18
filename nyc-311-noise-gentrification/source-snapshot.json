@@ -48,5 +48,1271 @@
     }
   },
   "source": "https://api.censusreporter.org/1.0/data/show/latest",
-  "verification": "GitHub Actions source probe 50403262215; HTTP 200; five county records. No 311 snapshot: upstream request timed out."
+  "verification": "ACS source probe 50403262215 and NYC 311 yearly source probe 50403437909",
+  "startYear": 2020,
+  "endYear": 2026,
+  "noise": [
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 6743
+    },
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 84
+    },
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 2107
+    },
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 151097
+    },
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 62265
+    },
+    {
+      "year": 2020,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 26222
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 12908
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 273
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 1421
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 95838
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 45228
+    },
+    {
+      "year": 2020,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 16072
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 13191
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 132
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 2401
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 72410
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 74217
+    },
+    {
+      "year": 2020,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 17315
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 9981
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 118
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 1471
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 76327
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 22885
+    },
+    {
+      "year": 2020,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 20373
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 957
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 13
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 59
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 11280
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 2040
+    },
+    {
+      "year": 2020,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 1188
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 8253
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 72
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 2301
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 117106
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 57615
+    },
+    {
+      "year": 2021,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 24267
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 17113
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 182
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 1872
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 91713
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 39079
+    },
+    {
+      "year": 2021,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 16333
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 17226
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 135
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 2968
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 71812
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 64813
+    },
+    {
+      "year": 2021,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 19293
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 10620
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 1817
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 2165
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 72194
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 20970
+    },
+    {
+      "year": 2021,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 23805
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 891
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 13
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 69
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 9460
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 2087
+    },
+    {
+      "year": 2021,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 1367
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 10496
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 95
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 1434
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 161592
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 46403
+    },
+    {
+      "year": 2022,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 18521
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 19066
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 305
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 2135
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 81415
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 34127
+    },
+    {
+      "year": 2022,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 14037
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 18591
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 119
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 2678
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 60223
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 53029
+    },
+    {
+      "year": 2022,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 15528
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 11814
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 984
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 1969
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 65100
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 17977
+    },
+    {
+      "year": 2022,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 15304
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 1173
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 9
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 93
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 8678
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 1510
+    },
+    {
+      "year": 2022,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 1297
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 8219
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 116
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 1190
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 75418
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 39263
+    },
+    {
+      "year": 2023,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11913
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 21948
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 265
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 1599
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 86040
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 34750
+    },
+    {
+      "year": 2023,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 12578
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 21369
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 130
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 2941
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 56800
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 49416
+    },
+    {
+      "year": 2023,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 13956
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 14735
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 721
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 2464
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 70824
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 22117
+    },
+    {
+      "year": 2023,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11815
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 1440
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 11
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 104
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 9115
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 1766
+    },
+    {
+      "year": 2023,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 935
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 7501
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 130
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 1534
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 143171
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 44235
+    },
+    {
+      "year": 2024,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11335
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 22745
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 493
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 2162
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 94174
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 39145
+    },
+    {
+      "year": 2024,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 13299
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 22635
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 159
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 1932
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 63040
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 52630
+    },
+    {
+      "year": 2024,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11723
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 14079
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 497
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 2502
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 69609
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 25125
+    },
+    {
+      "year": 2024,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11412
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 1387
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 17
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 148
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 9293
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 1856
+    },
+    {
+      "year": 2024,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 1064
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 7029
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 138
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 1693
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 209381
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 46762
+    },
+    {
+      "year": 2025,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 8275
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 21303
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 536
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 1853
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 103686
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 40689
+    },
+    {
+      "year": 2025,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 11367
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 21147
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 219
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 3713
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 65335
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 52047
+    },
+    {
+      "year": 2025,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 9453
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 13203
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 2155
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 2557
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 74632
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 31339
+    },
+    {
+      "year": 2025,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 12981
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 1274
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 17
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 263
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 10292
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 2200
+    },
+    {
+      "year": 2025,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 1146
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Commercial",
+      "count": 7101
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - House of Worship",
+      "count": 102
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Park",
+      "count": 893
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Residential",
+      "count": 97747
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 51144
+    },
+    {
+      "year": 2026,
+      "borough": "BRONX",
+      "complaint_type": "Noise - Vehicle",
+      "count": 9179
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Commercial",
+      "count": 19982
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 429
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Park",
+      "count": 1778
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Residential",
+      "count": 113372
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 42729
+    },
+    {
+      "year": 2026,
+      "borough": "BROOKLYN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 10160
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Commercial",
+      "count": 20020
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - House of Worship",
+      "count": 160
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Park",
+      "count": 1989
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Residential",
+      "count": 64156
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 51538
+    },
+    {
+      "year": 2026,
+      "borough": "MANHATTAN",
+      "complaint_type": "Noise - Vehicle",
+      "count": 10311
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Commercial",
+      "count": 11798
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - House of Worship",
+      "count": 1581
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Park",
+      "count": 3272
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Residential",
+      "count": 77754
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 26985
+    },
+    {
+      "year": 2026,
+      "borough": "QUEENS",
+      "complaint_type": "Noise - Vehicle",
+      "count": 20963
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Commercial",
+      "count": 1007
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - House of Worship",
+      "count": 75
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Park",
+      "count": 173
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Residential",
+      "count": 11411
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Street/Sidewalk",
+      "count": 3007
+    },
+    {
+      "year": 2026,
+      "borough": "STATEN ISLAND",
+      "complaint_type": "Noise - Vehicle",
+      "count": 995
+    }
+  ],
+  "noiseSource": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+  "noiseVerification": "GitHub Actions 50403437909: seven yearly grouped queries; 210 unique year/borough/type cells; 2026 partial through retrieval date; counts are service requests, not unique people."
 }
